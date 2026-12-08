@@ -89,7 +89,7 @@ graph TD
 1. **Configured the account lockout policy on DC01.** In **Group Policy Management**, I edited the **Default Domain Policy** and opened **Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Account Lockout Policy**. I set the **Account lockout threshold** to **3**, and Windows filled in **30 minutes** for the lockout duration and reset counter.
 2. **Applied the policy** with `gpupdate /force`.
 
-   ![gpupdate /force on DC01 completing successfully for both computer and user policy](screenshots/ticket1-gpupdate-dc01.png)
+   ![gpupdate /force on DC01 completing successfully for both computer and user policy](ticket1-gpupdate-dc01.png)
 
    *`gpupdate /force` on DC01: computer and user policy updated successfully.*
 
@@ -106,7 +106,7 @@ graph TD
 - PowerShell confirmed the account was locked before the fix (**BadLogonCount: 3**, **LockedOut: True**).
 - The account was unlocked in ADUC using the **Unlock account** checkbox on the **Account** tab.
 
-![PowerShell on DC01 showing LockoutThreshold 3 and jsmith with BadLogonCount 3, LockedOut True](screenshots/ticket1-powershell-lockout-verification.png)
+![PowerShell on DC01 showing LockoutThreshold 3 and jsmith with BadLogonCount 3, LockedOut True](ticket1-powershell-lockout-verification.png)
 
 *PowerShell on DC01: `Get-ADDefaultDomainPasswordPolicy` shows LockoutThreshold 3, and `Get-ADUser jsmith` shows BadLogonCount 3 and LockedOut True. The DistinguishedName also confirms jsmith is in the IT OU.*
 
@@ -131,7 +131,7 @@ graph TD
 
 **Best practice:** Before resetting a password, a help desk technician should verify the caller's identity. Temporary passwords should not be reused.
 
-![CLIENT01 sign-in screen showing "The user's password must be changed before signing in."](screenshots/ticket2-must-change-password-prompt.png)
+![CLIENT01 sign-in screen showing "The user's password must be changed before signing in."](ticket2-must-change-password-prompt.png)
 
 *CLIENT01: Windows requires jsmith to change his password before signing in after the reset.*
 
@@ -155,11 +155,11 @@ graph TD
 - Control Panel displayed a **Restrictions** message: *"This operation has been cancelled due to restrictions in effect on this computer. Please contact your system administrator."*
 - `gpresult /r` on CLIENT01 listed **IT- Block Control Panel** under **Applied Group Policy Objects**, applied from **DC01.lab.local**.
 
-![Restrictions message on CLIENT01 saying the operation was cancelled due to restrictions](screenshots/ticket3-control-panel-restriction.png)
+![Restrictions message on CLIENT01 saying the operation was cancelled due to restrictions](ticket3-control-panel-restriction.png)
 
 *CLIENT01: Control Panel is blocked by Group Policy.*
 
-![gpresult /r output on CLIENT01 listing IT- Block Control Panel under Applied Group Policy Objects, applied from DC01.lab.local](screenshots/ticket3-gpresult-applied-gpo.png)
+![gpresult /r output on CLIENT01 listing IT- Block Control Panel under Applied Group Policy Objects, applied from DC01.lab.local](ticket3-gpresult-applied-gpo.png)
 
 *`gpresult /r` on CLIENT01 for jsmith: "IT- Block Control Panel" appears under Applied Group Policy Objects, and Group Policy was applied from DC01.lab.local.*
 
