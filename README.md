@@ -6,9 +6,6 @@ A hands-on Windows Active Directory lab built in VirtualBox. I set up a domain c
 
 ---
 
-## Overview
-
-Help desk and IT support technicians spend a large part of their day working in Active Directory: unlocking accounts, resetting passwords, and applying or troubleshooting Group Policy. This project recreates that environment on a single Windows PC and walks through those tickets the way they would be handled on the job, including checking the caller's issue on the domain controller before making changes and confirming the fix afterward.
 
 **What I built:**
 
