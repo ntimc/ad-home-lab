@@ -1,5 +1,3 @@
-# ad-home-lab
-Windows Server Active Directory home lab: help desk tickets for account lockout, password reset, and Group Policy.
 # Active Directory Home Lab
 
 I built a small Windows Active Directory lab in VirtualBox to practice day-to-day help desk tasks—setting up a domain from scratch, joining a Windows 10 workstation, and walking through three common tickets: an account lockout, a password reset, and a Group Policy restriction.
